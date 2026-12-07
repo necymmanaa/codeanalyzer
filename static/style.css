@@ -1,0 +1,203 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.6;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #1e293b;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border: 1px solid #334155;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+/* Formulaire */
+.search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+input[type="file"],
+input[type="text"] {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-size: 1rem;
+}
+
+input[type="file"] {
+    border: 2px dashed #475569;
+    cursor: pointer;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+.btn-submit {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #0369a1;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #334155;
+    margin: 30px 0;
+}
+
+/* Alertes */
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.alert.error {
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+}
+
+.alert.warning {
+    background-color: rgba(245, 158, 11, 0.15);
+    border: 1px solid #f59e0b;
+    color: #fcd34d;
+}
+
+/* Cartes statistiques */
+.results h2 {
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.results h3 {
+    margin: 25px 0 12px;
+    color: #cbd5e1;
+    font-size: 1.1rem;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #0f172a;
+    padding: 18px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card.highlight {
+    border-color: #38bdf8;
+}
+
+.card-label {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.card-value {
+    font-size: 1.2rem;
+    color: #f8fafc;
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #0f172a;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #334155;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+}
+
+th {
+    background-color: #1e293b;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.code-text, code {
+    font-family: 'Consolas', 'Fira Code', monospace;
+    color: #38bdf8;
+}
+
+.code-badge {
+    font-family: 'Consolas', 'Fira Code', monospace;
+    background-color: #0f172a;
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: #38bdf8;
+    border: 1px solid #334155;
+}
+
+.empty-msg {
+    color: #94a3b8;
+    font-style: italic;
+}

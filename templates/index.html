@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyseur de Code Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Analyseur de Fonctions Python</h1>
+            <p>Déposez vos fichiers <code>.py</code> et explorez les dépendances d'une fonction.</p>
+        </header>
+
+        <!-- Formulaire d'envoi (enctype="multipart/form-data" obligatoire pour les fichiers) -->
+        <form method="POST" enctype="multipart/form-data" class="search-form">
+            <div class="form-group">
+                <label for="fichiers_py">1. Sélectionnez un ou plusieurs fichiers Python (.py) :</label>
+                <input type="file" id="fichiers_py" name="fichiers_py" multiple accept=".py" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nom_fonction">2. Nom de la fonction à analyser :</label>
+                <input type="text" id="nom_fonction" name="nom_fonction" value="{{ nom_fonction }}" placeholder="Ex: calculer_tva" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Analyser le code</button>
+        </form>
+
+        <!-- Zone d'affichage des résultats -->
+        {% if resultat %}
+            <hr class="divider">
+
+            {% if resultat.erreur %}
+                <div class="alert error">⚠️ {{ resultat.erreur }}</div>
+
+            {% elif not resultat.trouve %}
+                <div class="alert warning">🔎 {{ resultat.message }}</div>
+
+            {% else %}
+                <section class="results">
+                    <h2>Résultats pour <span class="code-badge">{{ resultat.nom }}()</span></h2>
+
+                    <!-- Cartes récapitulatives -->
+                    <div class="cards-grid">
+                        <div class="card">
+                            <span class="card-label">Fichier d'origine</span>
+                            <strong class="card-value code-text">{{ resultat.fichier }}</strong>
+                        </div>
+                        <div class="card">
+                            <span class="card-label">Ligne de définition</span>
+                            <strong class="card-value">Ligne {{ resultat.ligne }}</strong>
+                        </div>
+                        <div class="card highlight">
+                            <span class="card-label">Nombre d'utilisations</span>
+                            <strong class="card-value">{{ resultat.nombre_utilisations }} fois</strong>
+                        </div>
+                    </div>
+
+                    <!-- Tableau 1 : Fonctions filles -->
+                    <h3>👶 Fonctions filles (appelées dans {{ resultat.nom }})</h3>
+                    {% if resultat.fonctions_filles %}
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fonction fille</th>
+                                    <th>Appelée à la ligne</th>
+                                    <th>Fichier de définition</th>
+                                    <th>Ligne de définition</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for fille in resultat.fonctions_filles %}
+                                    <tr>
+                                        <td class="code-text">{{ fille.nom }}()</td>
+                                        <td>Ligne {{ fille.appelee_a_la_ligne }}</td>
+                                        <td class="code-text">{{ fille.fichier_definition }}</td>
+                                        <td>{{ fille.ligne_definition }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="empty-msg">Cette fonction n'appelle aucune autre fonction.</p>
+                    {% endif %}
+
+                    <!-- Tableau 2 : Lieux d'utilisation -->
+                    <h3>📍 Endroits où <span class="code-text">{{ resultat.nom }}()</span> est utilisée</h3>
+                    {% if resultat.lieux_utilisation %}
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fichier</th>
+                                    <th>Numéro de ligne</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for lieu in resultat.lieux_utilisation %}
+                                    <tr>
+                                        <td class="code-text">{{ lieu.fichier }}</td>
+                                        <td>Ligne {{ lieu.ligne }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="empty-msg">Cette fonction n'est appelée nulle part dans les fichiers déposés.</p>
+                    {% endif %}
+                </section>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
